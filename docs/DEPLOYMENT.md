@@ -154,6 +154,7 @@ Only published GitHub releases go live; merging to `main` does not deploy.
    in every HTML and CSS file: in the footer, as a link to the release on
    GitHub, and in asset URLs (`style.css?v=<tag>`). Each release commit has the
    previous one as a parent, so the branch only ever fast-forwards.
+   The workflow creates it through the GitHub API, so GitHub signs it.
 4. Blossom pulls `release`: the timer `site-pull@aureka.at.timer` runs
    `git pull --ff-only` in `/srv/sites/aureka.at` as `mjs` every minute. Since
    the container serves `public/` straight from the checkout, the release is
