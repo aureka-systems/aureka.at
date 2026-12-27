@@ -5,7 +5,7 @@
 
 [Unit]
 Description=Pull site %i from its Git upstream
-Documentation=https://github.com/aurekasystems/aureka.at/blob/main/docs/DEPLOYMENT.md
+Documentation=https://github.com/aureka-systems/aureka.at/blob/main/docs/DEPLOYMENT.md
 Wants=network-online.target
 After=network-online.target
 ConditionPathIsDirectory=/srv/sites/%i/.git

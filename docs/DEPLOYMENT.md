@@ -6,7 +6,7 @@ pattern as the other sites behind the shared proxy. A slim Caddy container serve
 `public/` over internal HTTP. The shared proxy (`aureka-proxy-caddy`)
 terminates HTTPS and forwards over the Docker network `edge`.
 
-> According to `aurekasystems/infrastructure`, Blossom is a preview/staging
+> According to `aureka-systems/infrastructure`, Blossom is a preview/staging
 > platform without production guarantees. `aureka.at` has been running there
 > since 2026-11-25 as a temporary home; see [Moving off Blossom](#moving-off-blossom).
 
@@ -14,7 +14,7 @@ terminates HTTPS and forwards over the Docker network `edge`.
 
 | Component | Value |
 | --- | --- |
-| Repository | `aurekasystems/aureka.at` |
+| Repository | `aureka-systems/aureka.at` |
 | Server checkout | `/srv/sites/aureka.at/` |
 | Compose project | `aureka-website` |
 | Service | `website` |
@@ -30,7 +30,7 @@ terminates HTTPS and forwards over the Docker network `edge`.
   `/impressum` also serves `impressum.html`.
 - `deploy/blossom/aureka-website.caddy`: route for the shared proxy. Because
   the site is on Blossom only temporarily, it is deliberately not tracked in
-  `aurekasystems/infrastructure`.
+  `aureka-systems/infrastructure`.
 - `deploy/blossom/systemd/site-pull@.service`, `site-pull@.timer`: pull the
   branch `release` on Blossom every minute (section 6).
 - `.github/workflows/release.yml`: publishes each GitHub release to the branch
@@ -50,10 +50,10 @@ The repository is public; Blossom clones it over HTTPS, with no key on the
 server:
 
 ```bash
-git ls-remote https://github.com/aurekasystems/aureka.at.git HEAD
+git ls-remote https://github.com/aureka-systems/aureka.at.git HEAD
 sudo install -d -o root -g root -m 755 /srv/sites
 sudo install -d -o mjs -g mjs /srv/sites/aureka.at
-git clone https://github.com/aurekasystems/aureka.at.git /srv/sites/aureka.at
+git clone https://github.com/aureka-systems/aureka.at.git /srv/sites/aureka.at
 cd /srv/sites/aureka.at
 ```
 
