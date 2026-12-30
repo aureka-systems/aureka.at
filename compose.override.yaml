@@ -1,4 +1,4 @@
-# Blossom-specific additions. Use together with compose.yaml.
+# Connects the website to the reverse proxy. Use together with compose.yaml.
 services:
   website:
     networks:
