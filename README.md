@@ -10,7 +10,7 @@ https://aureka.at/
 
 ## Structure
 - `public/`: published website files only
-- `compose.yaml`, `compose.override.yaml`, `deploy/`: operation on Blossom
+- `compose.yaml`, `compose.override.yaml`, `deploy/`: container setup
   (see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md))
 
 ## Local preview
@@ -19,12 +19,12 @@ Open `public/index.html` in a browser, or with Python installed:
 and open http://localhost:8000.
 
 ## Operation
-The website runs on Blossom (`/srv/sites/aureka.at`) behind the shared Caddy
-proxy. Setup, updates and rollback are described in
+The website runs in a Caddy container behind a reverse proxy. Setup, updates
+and rollback are described in
 [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). Merging to `main` does not deploy.
 Publishing a GitHub release does: a workflow puts the release on the branch
-`release` with its tag as the site version, and a systemd timer on Blossom
-pulls that branch within about a minute. In `public/`, `__SITE_VERSION__`
+`release` with its tag as the site version, and the server pulls that branch
+within about a minute. In `public/`, `__SITE_VERSION__`
 stands for that version: in the footer and in asset URLs
 (`assets/style.css?v=__SITE_VERSION__`), so browsers load new assets after
 each release. The local preview hides the unreleased version.

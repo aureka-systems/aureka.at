@@ -3,7 +3,7 @@
 	persist_config off
 }
 
-# Internal HTTP only. The shared Blossom proxy terminates public HTTPS.
+# Internal HTTP only. The reverse proxy in front terminates public HTTPS.
 :80 {
 	root * /srv/site
 	encode zstd gzip

@@ -1,5 +1,5 @@
-# Publishes a GitHub release to the `release` branch, which Blossom pulls
-# (docs/DEPLOYMENT.md, section 6). The branch holds the release's files with
+# Publishes a GitHub release to the `release` branch, which the server
+# pulls (docs/DEPLOYMENT.md, "Releases"). The branch holds the release's files with
 # the release tag set as the site version (footer and asset URLs). Pushes to
 # `main` are not deployed.
 name: Release
@@ -55,7 +55,7 @@ jobs:
           git add public
           tree=$(git write-tree)
 
-          # Parents: the previous release commit (so Blossom can fast-forward,
+          # Parents: the previous release commit (so the server can fast-forward,
           # also to an older tag) and the tagged commit itself.
           parents=()
           if git rev-parse --quiet --verify refs/remotes/origin/release >/dev/null; then
